@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:15
+    container_name: wpp-bot
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: joel
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: whatsapp_bot_db
+      TZ: America/Argentina/Buenos_Aires
+      PGTZ: America/Argentina/Buenos_Aires
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
